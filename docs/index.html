@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEH Master Academy • Ethical Hacking Study Portal</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Dark Mode Theme Overrides */
+    html.dark, html.dark body { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    html.dark header,
+    html.dark aside,
+    html.dark .bg-white { background-color: #111827 !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/80 { background-color: #0b1120 !important; }
+    html.dark .bg-slate-100 { background-color: #1e293b !important; }
+
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/90,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-100 { border-color: #1f2937 !important; }
+
+    html.dark .text-slate-900 { color: #f8fafc !important; }
+    html.dark .text-slate-800 { color: #e2e8f0 !important; }
+    html.dark .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark .text-slate-600 { color: #94a3b8 !important; }
+    html.dark .text-slate-500 { color: #64748b !important; }
+
+    html.dark .hover\:bg-slate-50:hover { background-color: #1e293b !important; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155 !important; }
+    html.dark .hover\:text-slate-900:hover { color: #f8fafc !important; }
+
+    /* Colored Explanation & Badge Cards in Dark Mode */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/70,
+    html.dark .bg-indigo-50\/80,
+    html.dark .bg-indigo-50\/90 { background-color: rgba(49, 46, 129, 0.35) !important; border-color: rgba(99, 102, 241, 0.4) !important; }
+    html.dark .text-indigo-950,
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-700 { color: #c7d2fe !important; }
+
+    html.dark .bg-blue-50\/70 { background-color: rgba(30, 58, 138, 0.3) !important; border-color: rgba(59, 130, 246, 0.35) !important; }
+    html.dark .text-blue-900,
+    html.dark .text-blue-950\/90 { color: #bfdbfe !important; }
+
+    html.dark .bg-purple-50\/70 { background-color: rgba(88, 28, 135, 0.3) !important; border-color: rgba(168, 85, 247, 0.35) !important; }
+    html.dark .text-purple-900,
+    html.dark .text-purple-950\/90 { color: #e9d5ff !important; }
+
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 { background-color: rgba(6, 78, 59, 0.35) !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950\/90,
+    html.dark .text-emerald-700 { color: #a7f3d0 !important; }
+
+    html.dark .bg-amber-50\/70 { background-color: rgba(120, 53, 15, 0.3) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+    html.dark .text-amber-900,
+    html.dark .text-amber-950\/90 { color: #fde68a !important; }
+
+    html.dark .bg-rose-50 { background-color: rgba(136, 19, 55, 0.35) !important; border-color: rgba(244, 63, 94, 0.4) !important; }
+    html.dark .text-rose-700 { color: #fecdd3 !important; }
+
+    /* Glossary Hover Term & Tooltip */
+    .glossary-term {
+      border-bottom: 1.5px dotted #6366f1;
+      cursor: help;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+    .glossary-term:hover {
+      background-color: rgba(99, 102, 241, 0.12);
+      color: #4338ca;
+    }
+    html.dark .glossary-term {
+      border-bottom-color: #818cf8;
+    }
+    html.dark .glossary-term:hover {
+      background-color: rgba(129, 140, 248, 0.2);
+      color: #c7d2fe;
+    }
+    html.dark #glossaryTooltip {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark #glossaryTooltipTerm {
+      color: #a5b4fc !important;
+    }
+    html.dark #glossaryTooltipDef {
+      color: #cbd5e1 !important;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shrink-0 shadow-xs">
+    <div class="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shadow-indigo-200">
+            🛡️
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-base tracking-tight">CEH Master Portal</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/80">v12/v13</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium">Local Exam & Knowledge Simulator • Port 4001</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Mode Toggle, Dark Mode, Timer & Submit -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleDarkMode()" title="Toggle Dark/Light Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200/70 text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center">
+          <span id="themeToggleIcon" class="text-sm leading-none">🌙</span>
+        </button>
+
+        <!-- Mode Selector -->
+        <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+          <button id="modePracticeBtn" onclick="setMode('practice')" class="px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-xs transition cursor-pointer">
+            Practice Mode
+          </button>
+          <button id="modeExamBtn" onclick="setMode('exam')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            Exam Mode (Timed)
+          </button>
+        </div>
+
+        <!-- Live Timer Badge -->
+        <div id="timerContainer" class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-mono font-medium text-slate-700">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timerDisplay" class="font-bold text-slate-900">45:00</span>
+        </div>
+
+        <!-- Finish / Grade Exam Button -->
+        <button onclick="submitExam()" class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow-sm shadow-indigo-200 flex items-center gap-1.5 cursor-pointer">
+          <span>Finish Exam</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Body Content: Sidebar + Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- Left Sidebar: All 20 Modules -->
+    <aside id="sidebar" class="w-72 bg-white border-r border-slate-200 flex flex-col shrink-0 absolute lg:relative inset-y-0 left-0 z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-lg lg:shadow-none">
+      
+      <!-- Sidebar Header -->
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Curriculum Modules</h2>
+          <p class="text-xs text-slate-500 font-medium">All 20 CEH Exam Domains</p>
+        </div>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">20 Total</span>
+      </div>
+
+      <!-- Modules List (Scrollable) -->
+      <div id="moduleNavList" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3.5 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
+        <span>Ready to add Modules 2–20</span>
+        <span class="font-bold text-emerald-600">● M01 Active</span>
+      </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-900/30 z-20 lg:hidden backdrop-blur-xs"></div>
+
+    <!-- Center & Right: Main Quiz Experience -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-50 flex flex-col items-center">
+      
+      <div class="max-w-5xl w-full grid grid-cols-1 xl:grid-cols-4 gap-6">
+
+        <!-- Question View (3 Columns) -->
+        <div class="xl:col-span-3 flex flex-col gap-4">
+
+          <!-- Current Module Breadcrumb Card -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" id="moduleCodeTag">Module 01</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-xs font-semibold text-slate-500" id="currentCategoryTag">Information Security Fundamentals</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900" id="moduleTitleTag">Introduction to Ethical Hacking</h2>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <span id="answeredBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100">
+                0 / 30 Answered
+              </span>
+              <button id="flagBtn" onclick="toggleFlag()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:text-amber-600 hover:border-amber-200 transition flex items-center gap-1.5 cursor-pointer">
+                <svg id="flagIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                <span id="flagText">Flag</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs">
+            
+            <!-- Question Number & Difficulty Tag -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-slate-400 font-mono" id="qNumberDisplay">
+                Question 01 of 30
+              </span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/80">
+                Moderate / Exam Scenario
+              </span>
+            </div>
+
+            <!-- Question Text -->
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6" id="qPromptDisplay">
+              <!-- Question Injected via JS -->
+            </h3>
+
+            <!-- 4 Options -->
+            <div id="optionsList" class="flex flex-col gap-3">
+              <!-- Options Injected via JS -->
+            </div>
+
+            <!-- Explanation / Rationale Card (Expandable in Practice Mode or After Submission) -->
+            <div id="explanationContainer" class="hidden mt-6 p-5 rounded-2xl border bg-slate-50/80 border-slate-200/90 shadow-xs">
+              <div class="flex items-center gap-2 font-bold text-sm mb-3 pb-2.5 border-b border-slate-200/70" id="explanationHeader">
+                <!-- Status icon + correctness -->
+              </div>
+              <div id="explanationBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3"></div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="font-mono text-indigo-600 font-medium" id="examObjectiveRef"></span>
+                <span class="font-semibold text-slate-500">Official CEH Blueprint</span>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-100">
+              <button id="prevBtn" onclick="navigate(-1)" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                Previous
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="revealBtn" onclick="toggleExplanation()" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 text-indigo-700 text-xs font-bold transition cursor-pointer">
+                  Reveal Rationale
+                </button>
+                <button id="nextBtn" onclick="navigate(1)" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm shadow-indigo-100 cursor-pointer">
+                  <span>Next</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Shortcuts & Tips -->
+          <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-3.5 text-xs text-indigo-900/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">⚡</span>
+              <span><strong>Keyboard Navigation:</strong> Use <strong>Arrow Left/Right</strong> to navigate, <strong>1–4</strong> (or <strong>A–D</strong>) to select an option, and <strong>F</strong> to flag.</span>
+            </div>
+            <span class="hidden md:inline-block font-mono text-[10px] text-indigo-500 font-semibold bg-white px-2 py-0.5 rounded border border-indigo-100">PRO MODE</span>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Question Grid & Score Snapshot (1 Column) -->
+        <div class="xl:col-span-1 flex flex-col gap-4">
+          
+          <!-- Question Palette Box -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Questions Grid</h3>
+              <span class="text-xs font-bold text-slate-700 font-mono" id="gridProgressText">0/30</span>
+            </div>
+
+            <!-- Mini Legend -->
+            <div class="grid grid-cols-2 gap-y-1.5 gap-x-2 text-[10px] text-slate-500 mb-3.5 pb-2.5 border-b border-slate-100 font-medium">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200"></span> Unanswered</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span> Answered</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span> Flagged</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Correct</div>
+            </div>
+
+            <!-- 30 Grid Buttons -->
+            <div id="paletteGrid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+              <!-- 30 Buttons generated via JS -->
+            </div>
+
+            <!-- Palette Actions -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold">
+              <button onclick="jumpToFlagged()" class="text-amber-600 hover:text-amber-700 transition cursor-pointer">Review Flagged</button>
+              <button onclick="resetCurrentQuiz()" class="text-rose-600 hover:text-rose-700 transition cursor-pointer">Clear All</button>
+            </div>
+          </div>
+
+          <!-- Study Portal Stats Card -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs text-xs">
+            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+              <span>🎯</span>
+              <span>Exam Passing Threshold</span>
+            </h4>
+            <div class="space-y-2 text-slate-600 text-[11px]">
+              <div class="flex justify-between items-center">
+                <span>Passing Mark:</span>
+                <span class="font-bold text-slate-900" id="passingMarkLabel">70% (28/40)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                <div class="bg-indigo-600 h-2 rounded-full transition-all duration-300" id="thresholdBar" style="width: 0%"></div>
+              </div>
+              <p class="text-[10px] text-slate-400 mt-1">Questions modeled directly from the EC-Council CEH v12/v13 blueprint.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Results Modal -->
+  <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl text-center relative transform transition-all">
+      
+      <!-- Trophy Icon -->
+      <div id="resultIcon" class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4 bg-emerald-50 border border-emerald-100 text-emerald-600 shadow-sm">
+        🏆
+      </div>
+
+      <h3 id="resultTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">Exam Finished!</h3>
+      <p id="resultSubtitle" class="text-xs sm:text-sm text-slate-500 mb-6 font-medium">Module 01: Introduction to Ethical Hacking Assessment</p>
+
+      <!-- Scoreboard Grid -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-6 grid grid-cols-3 gap-2">
+        <div>
+          <span class="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">Score</span>
+          <span id="finalScoreText" class="text-2xl font-black text-slate-900">26/30</span>
+        </div>
+        <div>
+          <span class="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">Percentage</span>
+          <span id="finalPercentText" class="text-2xl font-black text-indigo-600">86.7%</span>
+        </div>
+        <div>
+          <span class="text-slate-400 text-[10px] font-bold uppercase tracking-wider block">Status</span>
+          <span id="finalStatusText" class="text-2xl font-black text-emerald-600">PASS</span>
+        </div>
+      </div>
+
+      <!-- Category Breakdown Mini Table -->
+      <div class="text-left mb-6 text-xs bg-white border border-slate-100 rounded-xl p-3 space-y-1.5" id="categoryBreakdown">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeResultsAndReview()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-sm shadow-indigo-100 cursor-pointer">
+          Review All Explanations
+        </button>
+        <button onclick="resetCurrentQuiz()" class="py-3 px-5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+          Retake Exam
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Glossary Tooltip (Hover Definition Box) -->
+  <div id="glossaryTooltip" class="fixed z-50 hidden pointer-events-none max-w-xs sm:max-w-sm p-3.5 rounded-xl bg-white border border-slate-200 shadow-xl transition-opacity duration-150">
+    <div class="flex items-center gap-1.5 mb-1">
+      <span class="text-xs">📖</span>
+      <span id="glossaryTooltipTerm" class="text-xs font-extrabold text-indigo-700 uppercase tracking-wide"></span>
+    </div>
+    <p id="glossaryTooltipDef" class="text-xs text-slate-600 leading-relaxed"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  { "id": 1, "code": "M01", "title": "Introduction to Ethical Hacking", "status": "ready", "questionsCount": 40, "icon": "🛡️", "color": "indigo" },
+  { "id": 2, "code": "M02", "title": "Footprinting and Reconnaissance", "status": "upcoming", "questionsCount": 0, "icon": "🔍", "color": "blue" },
+  { "id": 3, "code": "M03", "title": "Scanning Networks", "status": "upcoming", "questionsCount": 0, "icon": "📡", "color": "cyan" },
+  { "id": 4, "code": "M04", "title": "Enumeration", "status": "upcoming", "questionsCount": 0, "icon": "📋", "color": "teal" },
+  { "id": 5, "code": "M05", "title": "Vulnerability Analysis", "status": "upcoming", "questionsCount": 0, "icon": "🔬", "color": "emerald" },
+  { "id": 6, "code": "M06", "title": "System Hacking", "status": "upcoming", "questionsCount": 0, "icon": "💻", "color": "amber" },
+  { "id": 7, "code": "M07", "title": "Malware Threats", "status": "upcoming", "questionsCount": 0, "icon": "🦠", "color": "rose" },
+  { "id": 8, "code": "M08", "title": "Sniffing", "status": "upcoming", "questionsCount": 0, "icon": "👃", "color": "purple" },
+  { "id": 9, "code": "M09", "title": "Social Engineering", "status": "upcoming", "questionsCount": 0, "icon": "🎭", "color": "pink" },
+  { "id": 10, "code": "M10", "title": "Denial-of-Service", "status": "upcoming", "questionsCount": 0, "icon": "⚡", "color": "red" },
+  { "id": 11, "code": "M11", "title": "Session Hijacking", "status": "upcoming", "questionsCount": 0, "icon": "🎯", "color": "orange" },
+  { "id": 12, "code": "M12", "title": "Evading IDS, Firewalls & Honeypots", "status": "upcoming", "questionsCount": 0, "icon": "🧱", "color": "yellow" },
+  { "id": 13, "code": "M13", "title": "Hacking Web Servers", "status": "upcoming", "questionsCount": 0, "icon": "🌐", "color": "sky" },
+  { "id": 14, "code": "M14", "title": "Hacking Web Applications", "status": "upcoming", "questionsCount": 0, "icon": "🕸️", "color": "indigo" },
+  { "id": 15, "code": "M15", "title": "SQL Injection", "status": "upcoming", "questionsCount": 0, "icon": "💉", "color": "violet" },
+  { "id": 16, "code": "M16", "title": "Hacking Wireless Networks", "status": "upcoming", "questionsCount": 0, "icon": "📶", "color": "blue" },
+  { "id": 17, "code": "M17", "title": "Hacking Mobile Platforms", "status": "upcoming", "questionsCount": 0, "icon": "📱", "color": "teal" },
+  { "id": 18, "code": "M18", "title": "IoT and OT Hacking", "status": "upcoming", "questionsCount": 0, "icon": "🤖", "color": "emerald" },
+  { "id": 19, "code": "M19", "title": "Cloud Computing", "status": "upcoming", "questionsCount": 0, "icon": "☁️", "color": "cyan" },
+  { "id": 20, "code": "M20", "title": "Cryptography", "status": "upcoming", "questionsCount": 0, "icon": "🔐", "color": "purple" }
+]
