@@ -48,6 +48,44 @@ function updateThemeIcon(isDark) {
   }
 }
 
+// LocalStorage Progress Persistence (No Login Required)
+function getProgressKey(moduleId) {
+  return `ceh_progress_m${moduleId}`;
+}
+
+function saveProgress() {
+  if (!activeModuleId) return;
+  try {
+    const payload = {
+      currentQIndex,
+      userAnswers,
+      flaggedQuestions: Array.from(flaggedQuestions),
+      isExamSubmitted,
+      currentMode
+    };
+    localStorage.setItem(getProgressKey(activeModuleId), JSON.stringify(payload));
+  } catch (e) {
+    console.warn("Could not save progress to localStorage:", e);
+  }
+}
+
+function loadProgress(moduleId) {
+  try {
+    const raw = localStorage.getItem(getProgressKey(moduleId));
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function clearProgress(moduleId) {
+  try {
+    localStorage.removeItem(getProgressKey(moduleId));
+  } catch (e) {
+    console.warn("Could not clear progress from localStorage:", e);
+  }
+}
+
 // Load the 20 Modules Index
 async function loadModulesIndex() {
   try {
@@ -115,11 +153,20 @@ async function loadModule(moduleId) {
     const res = await fetch(`modules/module-${padId}.json`);
     currentModule = await res.json();
 
-    // Reset module quiz state
-    currentQIndex = 0;
-    userAnswers = {};
-    flaggedQuestions.clear();
-    isExamSubmitted = false;
+    // Restore saved progress from localStorage if available
+    const saved = loadProgress(moduleId);
+    if (saved) {
+      currentQIndex = typeof saved.currentQIndex === "number" ? saved.currentQIndex : 0;
+      userAnswers = saved.userAnswers || {};
+      flaggedQuestions = new Set(saved.flaggedQuestions || []);
+      isExamSubmitted = Boolean(saved.isExamSubmitted);
+      if (saved.currentMode) currentMode = saved.currentMode;
+    } else {
+      currentQIndex = 0;
+      userAnswers = {};
+      flaggedQuestions.clear();
+      isExamSubmitted = false;
+    }
     timerSeconds = (currentModule.durationMinutes || 45) * 60;
 
     // Update Header tags
@@ -134,7 +181,7 @@ async function loadModule(moduleId) {
 
     renderSidebar();
     renderQuestionPalette();
-    loadQuestion(0);
+    loadQuestion(currentQIndex);
     startTimer();
     updateAnsweredSummary();
   } catch (err) {
@@ -147,6 +194,10 @@ function loadQuestion(idx) {
   if (!currentModule || !currentModule.questions[idx]) return;
   currentQIndex = idx;
   const q = currentModule.questions[idx];
+  if (currentMode === "practice" && userAnswers[idx] !== undefined) {
+    document.getElementById("explanationContainer").setAttribute("data-revealed", "true");
+  }
+  saveProgress();
 
   // Update Metadata
   document.getElementById("qNumberDisplay").textContent = `Question ${String(idx + 1).padStart(2, "0")} of ${currentModule.questions.length}`;
@@ -595,6 +646,7 @@ function resetCurrentQuiz() {
     userAnswers = {};
     flaggedQuestions.clear();
     isExamSubmitted = false;
+    clearProgress(activeModuleId);
     timerSeconds = (currentModule.durationMinutes || 45) * 60;
     document.getElementById("resultsModal").classList.add("hidden");
     document.getElementById("explanationContainer").removeAttribute("data-revealed");
