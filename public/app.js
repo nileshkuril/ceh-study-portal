@@ -867,9 +867,9 @@ function setupSwipeNavigation() {
   let touchStartY = 0;
 
   document.addEventListener("touchstart", (e) => {
-    if (e.changedTouches && e.changedTouches.length > 0) {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
+    if (e.touches && e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
     }
   }, { passive: true });
 
@@ -878,11 +878,11 @@ function setupSwipeNavigation() {
     if (modal && !modal.classList.contains("hidden")) return;
     if (!e.changedTouches || e.changedTouches.length === 0) return;
 
-    const deltaX = e.changedTouches[0].screenX - touchStartX;
-    const deltaY = e.changedTouches[0].screenY - touchStartY;
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    const deltaY = e.changedTouches[0].clientY - touchStartY;
 
-    // Only trigger on clear horizontal swipes (>60px) that aren't vertical scrolls
-    if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+    // Trigger on clear horizontal swipes (>40px) that aren't vertical scrolls
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
       if (deltaX < 0) {
         navigate(1); // Swipe left -> Next question
       } else {
