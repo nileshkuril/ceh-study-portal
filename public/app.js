@@ -18,6 +18,7 @@ let timerInterval = null;
 window.addEventListener("DOMContentLoaded", async () => {
   initTheme();
   setupGlossaryTooltips();
+  setupSwipeNavigation();
   await loadModulesIndex();
   await loadModule(1);
   setupKeyboardShortcuts();
@@ -856,4 +857,37 @@ function setupGlossaryTooltips() {
       tooltip.classList.add("hidden");
     }
   }, true);
+}
+
+// =========================================================================
+// Mobile Touch Swipe Navigation (Swipe Left = Next, Swipe Right = Previous)
+// =========================================================================
+function setupSwipeNavigation() {
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener("touchstart", (e) => {
+    if (e.changedTouches && e.changedTouches.length > 0) {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    const modal = document.getElementById("resultsModal");
+    if (modal && !modal.classList.contains("hidden")) return;
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+    const deltaX = e.changedTouches[0].screenX - touchStartX;
+    const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+    // Only trigger on clear horizontal swipes (>60px) that aren't vertical scrolls
+    if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      if (deltaX < 0) {
+        navigate(1); // Swipe left -> Next question
+      } else {
+        navigate(-1); // Swipe right -> Previous question
+      }
+    }
+  }, { passive: true });
 }
